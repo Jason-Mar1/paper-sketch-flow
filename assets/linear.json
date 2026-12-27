@@ -1,0 +1,39 @@
+{
+  "title": "分块、编码与全局池化",
+  "source": "教学示意，图形数量不表示实际网络参数。",
+  "legend": {
+    "main": "特征提取与聚合"
+  },
+  "nodes": [
+    {
+      "id": "patches",
+      "kind": "grid",
+      "label": "图像分块",
+      "cols": 4,
+      "rows": 6
+    },
+    {
+      "id": "encoder",
+      "kind": "stack",
+      "label": "编码器",
+      "layers": 5,
+      "caption": "层数示意"
+    },
+    {
+      "id": "feature",
+      "kind": "tensor",
+      "label": "特征图",
+      "formula": "F\\in\\mathbb{R}^{C\\times H\\times W}"
+    },
+    {
+      "id": "embedding",
+      "kind": "strip",
+      "label": "全局平均池化",
+      "size": [
+        38,
+        134
+      ],
+      "formula": "g\\in\\mathbb{R}^{C}"
+    }
+  ]
+}

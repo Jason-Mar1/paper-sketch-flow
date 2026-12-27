@@ -1,0 +1,53 @@
+{
+  "title": "用前景掩码过滤密度图后计数",
+  "source": "用于独立测试的密度图计数教学示意。网格色阶仅用于说明运算，不代表实验结果。",
+  "canvas": [1500, 620],
+  "style": "paper",
+  "colors": {"accent":"#B65E21"},
+  "legend": {
+    "main": "蓝色表示密度及其经过掩码后的保留值。",
+    "accent": "橙色表示二值前景掩码及其输入路径。"
+  },
+  "main_path": ["feature", "fork", "density", "product", "masked", "sum", "count"],
+  "nodes": [
+    {"id":"feature", "kind":"tensor", "at":[120,330], "size":[100,130], "grid":6, "slices":4, "role":"muted", "label":"特征", "formula":"F"},
+    {"id":"fork", "kind":"custom", "at":[353,330], "size":[12,12], "parts":[{"kind":"ellipse", "at":[0.5,0.5], "r":[0.38,0.38], "fill":"main", "lw":1}]},
+    {
+      "id":"density", "kind":"grid", "at":[510,215], "size":[116,116],
+      "rows":6, "cols":6, "label":"密度图 D", "formula":"D\\in\\mathbb{R}^{H\\times W}",
+      "values":[[0.04,0.12,0.14,0.06,0.10,0.03],[0.10,0.70,0.64,0.18,0.62,0.13],[0.12,0.83,0.94,0.23,0.78,0.57],[0.07,0.39,0.71,0.17,0.67,0.90],[0.03,0.12,0.26,0.06,0.23,0.73],[0.01,0.04,0.08,0.03,0.06,0.12]]
+    },
+    {
+      "id":"mask", "kind":"grid", "at":[510,435], "size":[116,116], "role":"accent",
+      "rows":6, "cols":6, "label":"二值前景掩码 M", "formula":"M\\in\\{0,1\\}^{H\\times W}",
+      "values":[[0,0,0,0,0,0],[0,1,1,0,1,0],[0,1,1,0,1,1],[0,0,1,0,1,1],[0,0,0,0,0,1],[0,0,0,0,0,0]]
+    },
+    {"id":"product", "kind":"custom", "at":[825,330], "size":[52,52], "role":"ink", "label":"逐点相乘", "parts":[{"kind":"ellipse", "at":[0.5,0.5], "r":[0.46,0.46], "fill":"paper", "lw":2.7},{"kind":"ellipse", "at":[0.5,0.5], "r":[0.075,0.075], "fill":"ink", "lw":0}]},
+    {
+      "id":"masked", "kind":"grid", "at":[1030,330], "size":[116,116],
+      "rows":6, "cols":6, "label":"掩码后的密度", "formula":"P=D\\odot M",
+      "values":[[0,0,0,0,0,0],[0,0.70,0.64,0,0.62,0],[0,0.83,0.94,0,0.78,0.57],[0,0,0.71,0,0.67,0.90],[0,0,0,0,0,0.73],[0,0,0,0,0,0]]
+    },
+    {"id":"sum", "kind":"math", "at":[1230,330], "size":[58,52], "role":"ink", "value":"\\sum", "text_size":39, "label":"全图求和"},
+    {"id":"count", "kind":"math", "at":[1410,330], "size":[50,52], "value":"N", "text_size":39, "label":"计数", "formula":"N=\\sum_{i,j}P_{ij}", "formula_size":24}
+  ],
+  "edges": [
+    {"from":"feature", "to":"fork", "ports":"rl", "gap":0, "arrow":false},
+    {"from":"fork", "to":"density", "ports":"tl", "via":[[353,215]], "gap":0},
+    {"from":"fork", "to":"mask", "ports":"bl", "via":[[353,435]], "gap":0, "role":"accent"},
+    {"from":"density", "to":"product", "ports":"rl", "via":[[690,215],[690,318]], "end_offset":-12},
+    {"from":"mask", "to":"product", "ports":"rl", "via":[[690,435],[690,342]], "end_offset":12, "role":"accent"},
+    {"from":"product", "to":"masked"},
+    {"from":"masked", "to":"sum"},
+    {"from":"sum", "to":"count"}
+  ],
+  "notes": [
+    {"at":[45,43], "text":"用前景掩码过滤密度图后计数", "size":34, "bold":true, "align":"left"},
+    {"at":[45,82], "text":"教学示意", "size":19, "role":"muted", "align":"left"},
+    {"at":[45,588], "text":"D 与 M 尺寸相同。M 为 1 时保留密度，为 0 时置零。网格仅作教学示意。", "size":20, "role":"muted", "align":"left"}
+  ],
+  "marks": [
+    {"points":[[45,104],[1455,104]], "role":"muted", "lw":1},
+    {"points":[[45,554],[1455,554]], "role":"muted", "lw":1}
+  ]
+}

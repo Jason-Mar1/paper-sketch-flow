@@ -1,0 +1,1218 @@
+{
+  "title": "YOLOv5s 三尺度目标检测",
+  "source": "Ultralytics/yolov5 v7.0, models/yolov5s.yaml. 640 × 640 输入。按功能合并连续算子。输入图为 AI 生成的公交街景插图，仅用于展示布局。",
+  "canvas": [
+    2200,
+    1184
+  ],
+  "style": "pen",
+  "fonts": {
+    "zh": "Microsoft YaHei",
+    "latin": "Arial"
+  },
+  "colors": {
+    "ink": "#112941",
+    "main": "#145D9F",
+    "up": "#057B70",
+    "down": "#B44E12",
+    "muted": "#516A80",
+    "rule": "#A0B2C2"
+  },
+  "legend": {
+    "main": "主干及 P3 输出",
+    "up": "自顶向下融合与 P4 输出",
+    "down": "自底向上融合与 P5 输出",
+    "rule": "辅助线"
+  },
+  "main_path": [
+    "input",
+    "b3",
+    "b4",
+    "b5",
+    "f5",
+    "cat12",
+    "f4",
+    "cat16",
+    "p3",
+    "tap3",
+    "cat19",
+    "p4",
+    "cat22",
+    "p5",
+    "detect"
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "kind": "image",
+      "at": [
+        163,
+        337
+      ],
+      "size": [
+        198,
+        264
+      ],
+      "file": "street.png"
+    },
+    {
+      "id": "b3",
+      "kind": "tensor",
+      "at": [
+        485,
+        337
+      ],
+      "size": [
+        140,
+        152
+      ],
+      "grid": 10,
+      "slices": 2,
+      "role": "main"
+    },
+    {
+      "id": "b4",
+      "kind": "tensor",
+      "at": [
+        485,
+        630
+      ],
+      "size": [
+        124,
+        122
+      ],
+      "grid": 7,
+      "slices": 4,
+      "role": "main"
+    },
+    {
+      "id": "b5",
+      "kind": "tensor",
+      "at": [
+        485,
+        923
+      ],
+      "size": [
+        110,
+        96
+      ],
+      "grid": 4,
+      "slices": 6,
+      "role": "main"
+    },
+    {
+      "id": "cat16",
+      "kind": "concat",
+      "at": [
+        830,
+        337
+      ],
+      "size": [
+        61,
+        61
+      ],
+      "role": "up",
+      "symbol": "C"
+    },
+    {
+      "id": "cat12",
+      "kind": "concat",
+      "at": [
+        830,
+        630
+      ],
+      "size": [
+        61,
+        61
+      ],
+      "role": "up",
+      "symbol": "C"
+    },
+    {
+      "id": "cat19",
+      "kind": "concat",
+      "at": [
+        1395,
+        630
+      ],
+      "size": [
+        61,
+        61
+      ],
+      "role": "down",
+      "symbol": "C"
+    },
+    {
+      "id": "cat22",
+      "kind": "concat",
+      "at": [
+        1395,
+        923
+      ],
+      "size": [
+        61,
+        61
+      ],
+      "role": "down",
+      "symbol": "C"
+    },
+    {
+      "id": "f5",
+      "kind": "tensor",
+      "at": [
+        1070,
+        923
+      ],
+      "size": [
+        112,
+        106
+      ],
+      "grid": 4,
+      "slices": 6,
+      "role": "up"
+    },
+    {
+      "id": "f4",
+      "kind": "tensor",
+      "at": [
+        1070,
+        630
+      ],
+      "size": [
+        116,
+        115
+      ],
+      "grid": 7,
+      "slices": 4,
+      "role": "up"
+    },
+    {
+      "id": "p3",
+      "kind": "image",
+      "at": [
+        1070,
+        337
+      ],
+      "size": [
+        115,
+        144.96
+      ],
+      "file": "p3.png"
+    },
+    {
+      "id": "p4",
+      "kind": "image",
+      "at": [
+        1611,
+        630
+      ],
+      "size": [
+        139,
+        160.8
+      ],
+      "file": "p4.png"
+    },
+    {
+      "id": "p5",
+      "kind": "image",
+      "at": [
+        1611,
+        923
+      ],
+      "size": [
+        161,
+        137.54
+      ],
+      "file": "p5.png"
+    },
+    {
+      "id": "tap3",
+      "kind": "custom",
+      "at": [
+        1395,
+        337
+      ],
+      "size": [
+        16,
+        16
+      ],
+      "parts": [
+        {
+          "kind": "ellipse",
+          "at": [
+            0.5,
+            0.5
+          ],
+          "r": [
+            0.48,
+            0.48
+          ],
+          "fill": "main",
+          "role": "main",
+          "lw": 0
+        }
+      ]
+    },
+    {
+      "id": "detect",
+      "kind": "custom",
+      "at": [
+        1970,
+        630
+      ],
+      "size": [
+        376,
+        784
+      ],
+      "parts": [
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              0.01,
+              0.08127551020408162
+            ],
+            [
+              0.031,
+              0.07727551020408162
+            ],
+            [
+              0.031,
+              0.1672755102040816
+            ],
+            [
+              0.01,
+              0.1712755102040816
+            ]
+          ],
+          "fill": "main",
+          "role": "main",
+          "lw": 1
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              0.046,
+              0.08727551020408163
+            ],
+            [
+              0.067,
+              0.08327551020408162
+            ],
+            [
+              0.067,
+              0.1732755102040816
+            ],
+            [
+              0.046,
+              0.1772755102040816
+            ]
+          ],
+          "fill": "main",
+          "role": "main",
+          "lw": 1
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              0.08199999999999999,
+              0.09327551020408162
+            ],
+            [
+              0.103,
+              0.08927551020408162
+            ],
+            [
+              0.103,
+              0.1792755102040816
+            ],
+            [
+              0.08199999999999999,
+              0.18327551020408162
+            ]
+          ],
+          "fill": "main",
+          "role": "main",
+          "lw": 1
+        },
+        {
+          "kind": "text",
+          "at": [
+            0.245,
+            0.09427551020408162
+          ],
+          "size": 34,
+          "value": "P3  /  8",
+          "role": "main",
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "at": [
+            0.245,
+            0.15627551020408162
+          ],
+          "size": 26,
+          "value": "80 × 80 × 128",
+          "role": "ink",
+          "align": "left"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              0.01,
+              0.455
+            ],
+            [
+              0.031,
+              0.451
+            ],
+            [
+              0.031,
+              0.541
+            ],
+            [
+              0.01,
+              0.545
+            ]
+          ],
+          "fill": "up",
+          "role": "up",
+          "lw": 1
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              0.046,
+              0.461
+            ],
+            [
+              0.067,
+              0.457
+            ],
+            [
+              0.067,
+              0.547
+            ],
+            [
+              0.046,
+              0.551
+            ]
+          ],
+          "fill": "up",
+          "role": "up",
+          "lw": 1
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              0.08199999999999999,
+              0.467
+            ],
+            [
+              0.103,
+              0.463
+            ],
+            [
+              0.103,
+              0.553
+            ],
+            [
+              0.08199999999999999,
+              0.557
+            ]
+          ],
+          "fill": "up",
+          "role": "up",
+          "lw": 1
+        },
+        {
+          "kind": "text",
+          "at": [
+            0.245,
+            0.46799999999999997
+          ],
+          "size": 34,
+          "value": "P4  /  16",
+          "role": "up",
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "at": [
+            0.245,
+            0.53
+          ],
+          "size": 26,
+          "value": "40 × 40 × 256",
+          "role": "ink",
+          "align": "left"
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              0.01,
+              0.8287244897959183
+            ],
+            [
+              0.031,
+              0.8247244897959183
+            ],
+            [
+              0.031,
+              0.9147244897959184
+            ],
+            [
+              0.01,
+              0.9187244897959184
+            ]
+          ],
+          "fill": "down",
+          "role": "down",
+          "lw": 1
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              0.046,
+              0.8347244897959183
+            ],
+            [
+              0.067,
+              0.8307244897959183
+            ],
+            [
+              0.067,
+              0.9207244897959184
+            ],
+            [
+              0.046,
+              0.9247244897959184
+            ]
+          ],
+          "fill": "down",
+          "role": "down",
+          "lw": 1
+        },
+        {
+          "kind": "polygon",
+          "points": [
+            [
+              0.08199999999999999,
+              0.8407244897959183
+            ],
+            [
+              0.103,
+              0.8367244897959183
+            ],
+            [
+              0.103,
+              0.9267244897959184
+            ],
+            [
+              0.08199999999999999,
+              0.9307244897959184
+            ]
+          ],
+          "fill": "down",
+          "role": "down",
+          "lw": 1
+        },
+        {
+          "kind": "text",
+          "at": [
+            0.245,
+            0.8417244897959183
+          ],
+          "size": 34,
+          "value": "P5  /  32",
+          "role": "down",
+          "align": "left"
+        },
+        {
+          "kind": "text",
+          "at": [
+            0.245,
+            0.9037244897959184
+          ],
+          "size": 26,
+          "value": "20 × 20 × 512",
+          "role": "ink",
+          "align": "left"
+        }
+      ],
+      "role": "ink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "input",
+      "to": "b3",
+      "ports": "rl",
+      "role": "main",
+      "lw": 4
+    },
+    {
+      "from": "b3",
+      "to": "b4",
+      "ports": "bt",
+      "role": "main",
+      "lw": 4
+    },
+    {
+      "from": "b4",
+      "to": "b5",
+      "ports": "bt",
+      "role": "main",
+      "lw": 4
+    },
+    {
+      "from": "b3",
+      "to": "cat16",
+      "ports": "rl",
+      "role": "main",
+      "lw": 4
+    },
+    {
+      "from": "b4",
+      "to": "cat12",
+      "ports": "rl",
+      "role": "main",
+      "lw": 4
+    },
+    {
+      "from": "b5",
+      "to": "f5",
+      "ports": "rl",
+      "role": "main",
+      "lw": 4
+    },
+    {
+      "from": "f5",
+      "to": "cat12",
+      "ports": "tb",
+      "role": "up",
+      "lw": 4,
+      "via": [
+        [
+          1070,
+          796
+        ],
+        [
+          830,
+          796
+        ]
+      ]
+    },
+    {
+      "from": "cat12",
+      "to": "f4",
+      "ports": "rl",
+      "role": "up",
+      "lw": 4
+    },
+    {
+      "from": "f4",
+      "to": "cat16",
+      "ports": "tb",
+      "role": "up",
+      "lw": 4,
+      "via": [
+        [
+          1070,
+          491
+        ],
+        [
+          830,
+          491
+        ]
+      ]
+    },
+    {
+      "from": "cat16",
+      "to": "p3",
+      "ports": "rl",
+      "role": "up",
+      "lw": 4
+    },
+    {
+      "from": "p3",
+      "to": "tap3",
+      "ports": "rl",
+      "role": "main",
+      "lw": 4,
+      "gap": 0,
+      "arrow": false
+    },
+    {
+      "from": "tap3",
+      "to": "cat19",
+      "ports": "bt",
+      "role": "down",
+      "lw": 4,
+      "gap": 1
+    },
+    {
+      "from": "f4",
+      "to": "cat19",
+      "ports": "rl",
+      "role": "up",
+      "lw": 4
+    },
+    {
+      "from": "cat19",
+      "to": "p4",
+      "ports": "rl",
+      "role": "down",
+      "lw": 4
+    },
+    {
+      "from": "p4",
+      "to": "cat22",
+      "ports": "bt",
+      "role": "down",
+      "lw": 4,
+      "via": [
+        [
+          1611,
+          791
+        ],
+        [
+          1395,
+          791
+        ]
+      ]
+    },
+    {
+      "from": "f5",
+      "to": "cat22",
+      "ports": "rl",
+      "role": "up",
+      "lw": 4
+    },
+    {
+      "from": "cat22",
+      "to": "p5",
+      "ports": "rl",
+      "role": "down",
+      "lw": 4
+    },
+    {
+      "from": "tap3",
+      "to": "detect",
+      "ports": "rl",
+      "role": "main",
+      "lw": 4,
+      "end_offset": -293,
+      "gap": 1
+    },
+    {
+      "from": "p4",
+      "to": "detect",
+      "ports": "rl",
+      "role": "up",
+      "lw": 4
+    },
+    {
+      "from": "p5",
+      "to": "detect",
+      "ports": "rl",
+      "role": "down",
+      "lw": 4,
+      "end_offset": 293
+    }
+  ],
+  "notes": [
+    {
+      "at": [
+        664,
+        298
+      ],
+      "text": "04   C3",
+      "size": 26,
+      "role": "ink",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        664,
+        372
+      ],
+      "text": "80 × 80",
+      "size": 25,
+      "role": "muted",
+      "bold": false,
+      "align": "center"
+    },
+    {
+      "at": [
+        664,
+        591
+      ],
+      "text": "06   C3",
+      "size": 26,
+      "role": "ink",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        664,
+        665
+      ],
+      "text": "40 × 40",
+      "size": 25,
+      "role": "muted",
+      "bold": false,
+      "align": "center"
+    },
+    {
+      "at": [
+        664,
+        884
+      ],
+      "text": "09   SPPF",
+      "size": 26,
+      "role": "ink",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        664,
+        958
+      ],
+      "text": "20 × 20",
+      "size": 25,
+      "role": "muted",
+      "bold": false,
+      "align": "center"
+    },
+    {
+      "at": [
+        830,
+        273
+      ],
+      "text": "16",
+      "size": 24,
+      "role": "up",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        830,
+        566
+      ],
+      "text": "12",
+      "size": 24,
+      "role": "up",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        1395,
+        695
+      ],
+      "text": "19",
+      "size": 24,
+      "role": "down",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        1395,
+        988
+      ],
+      "text": "22",
+      "size": 24,
+      "role": "down",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        1070,
+        1012
+      ],
+      "text": "10   Conv",
+      "size": 25,
+      "role": "up",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        1070,
+        726
+      ],
+      "text": "14   Conv",
+      "size": 25,
+      "role": "up",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        1070,
+        229
+      ],
+      "text": "17   C3",
+      "size": 26,
+      "role": "ink",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        1611,
+        522
+      ],
+      "text": "20   C3",
+      "size": 26,
+      "role": "ink",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        1611,
+        1026
+      ],
+      "text": "23   C3",
+      "size": 26,
+      "role": "ink",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        50,
+        58
+      ],
+      "text": "YOLOv5s  三尺度目标检测",
+      "size": 49,
+      "role": "ink",
+      "bold": true,
+      "align": "left"
+    },
+    {
+      "at": [
+        2150,
+        62
+      ],
+      "text": "Ultralytics  v7.0     /     640 × 640",
+      "size": 27,
+      "role": "muted",
+      "bold": false,
+      "align": "right"
+    },
+    {
+      "at": [
+        163,
+        166
+      ],
+      "text": "输入图像",
+      "size": 32,
+      "role": "ink",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        486,
+        166
+      ],
+      "text": "主干提取",
+      "size": 32,
+      "role": "main",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        966,
+        166
+      ],
+      "text": "自顶向下融合",
+      "size": 32,
+      "role": "up",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        1502,
+        166
+      ],
+      "text": "自底向上融合",
+      "size": 32,
+      "role": "down",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        1957,
+        166
+      ],
+      "text": "24   Detect",
+      "size": 32,
+      "role": "ink",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        163,
+        512
+      ],
+      "text": "等比缩放与补边",
+      "size": 22,
+      "role": "muted",
+      "bold": false,
+      "align": "center"
+    },
+    {
+      "at": [
+        163,
+        555
+      ],
+      "text": "640 × 640",
+      "size": 29,
+      "role": "ink",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        366,
+        301
+      ],
+      "text": "0 – 3",
+      "size": 22,
+      "role": "muted",
+      "bold": false,
+      "align": "center"
+    },
+    {
+      "at": [
+        449,
+        483
+      ],
+      "text": "步长 2",
+      "size": 23,
+      "role": "main",
+      "bold": false,
+      "align": "right"
+    },
+    {
+      "at": [
+        449,
+        777
+      ],
+      "text": "步长 2",
+      "size": 23,
+      "role": "main",
+      "bold": false,
+      "align": "right"
+    },
+    {
+      "at": [
+        936,
+        302
+      ],
+      "text": "C3",
+      "size": 21,
+      "role": "up",
+      "bold": false,
+      "align": "center"
+    },
+    {
+      "at": [
+        940,
+        597
+      ],
+      "text": "C3",
+      "size": 21,
+      "role": "up",
+      "bold": false,
+      "align": "center"
+    },
+    {
+      "at": [
+        925,
+        453
+      ],
+      "text": "上采样 ×2",
+      "size": 23,
+      "role": "up",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        927,
+        756
+      ],
+      "text": "上采样 ×2",
+      "size": 23,
+      "role": "up",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        1445,
+        465
+      ],
+      "text": "步长 2 卷积",
+      "size": 23,
+      "role": "down",
+      "bold": true,
+      "align": "left"
+    },
+    {
+      "at": [
+        1503,
+        754
+      ],
+      "text": "步长 2 卷积",
+      "size": 23,
+      "role": "down",
+      "bold": true,
+      "align": "center"
+    },
+    {
+      "at": [
+        62,
+        693
+      ],
+      "text": "读图提示",
+      "size": 27,
+      "role": "ink",
+      "bold": true,
+      "align": "left"
+    },
+    {
+      "at": [
+        62,
+        779
+      ],
+      "text": "C  为通道拼接",
+      "size": 23,
+      "role": "ink",
+      "bold": false,
+      "align": "left"
+    },
+    {
+      "at": [
+        62,
+        841
+      ],
+      "text": "编号对应配置层",
+      "size": 23,
+      "role": "muted",
+      "bold": false,
+      "align": "left"
+    },
+    {
+      "at": [
+        62,
+        903
+      ],
+      "text": "尺寸按高、宽、",
+      "size": 23,
+      "role": "muted",
+      "bold": false,
+      "align": "left"
+    },
+    {
+      "at": [
+        62,
+        945
+      ],
+      "text": "通道数排列",
+      "size": 23,
+      "role": "muted",
+      "bold": false,
+      "align": "left"
+    },
+    {
+      "at": [
+        52,
+        1130
+      ],
+      "text": "按作用合并连续算子，保留四处拼接和三路检测输入。",
+      "size": 24,
+      "role": "muted",
+      "bold": false,
+      "align": "left"
+    },
+    {
+      "at": [
+        2153,
+        1130
+      ],
+      "text": "立体网格示意张量形状，颜色不表示激活值。",
+      "size": 23,
+      "role": "muted",
+      "bold": false,
+      "align": "right"
+    }
+  ],
+  "marks": [
+    {
+      "points": [
+        [
+          50,
+          118
+        ],
+        [
+          2150,
+          118
+        ]
+      ],
+      "role": "muted",
+      "lw": 1.9
+    },
+    {
+      "points": [
+        [
+          62,
+          725
+        ],
+        [
+          267,
+          725
+        ]
+      ],
+      "role": "rule",
+      "lw": 1.5
+    },
+    {
+      "points": [
+        [
+          50,
+          1081
+        ],
+        [
+          2150,
+          1081
+        ]
+      ],
+      "role": "muted",
+      "lw": 1.5
+    }
+  ]
+}

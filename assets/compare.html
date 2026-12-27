@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>@@TITLE@@</title>
+<style>
+:root {
+  --paper:#f7f3ea;
+  --card:#fffef9;
+  --ink:#132b41;
+  --muted:#536778;
+  --rule:#cbd2d0;
+  --red:#b83b30;
+  --red-soft:#f6e5dc;
+  --blue:#205d86;
+  --focus:#165d91;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 8% 0%,#fffdf7 0%,var(--paper) 65%);
+  color:var(--ink);
+  font-family:"Microsoft YaHei","Noto Sans SC","PingFang SC",sans-serif;
+  line-height:1.5;
+}
+button,select,input {font:inherit}
+button,select {color:var(--ink)}
+button {cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible {
+  outline:3px solid var(--focus);
+  outline-offset:3px;
+}
+main {max-width:1550px;margin:auto;padding:32px clamp(15px,3.5vw,54px) 46px}
+.mast {display:flex;align-items:center;gap:13px;color:var(--muted);font-size:13px;letter-spacing:.13em;font-weight:700}
+.mark {display:inline-flex;align-items:center;gap:3px;transform:skew(-12deg)}
+.mark i {display:block;width:4px;height:17px;background:var(--ink)}
+.mark i:first-child {background:var(--red)}
+.mast .rule {height:1px;flex:1;background:var(--rule)}
+h1 {margin:18px 0 4px;font-size:clamp(30px,4vw,61px);line-height:1.16;letter-spacing:-.045em;font-weight:850}
+h1 span {white-space:nowrap}
+.intro {margin:10px 0 21px;font-size:clamp(15px,1.25vw,19px);color:var(--muted)}
+.controls {display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.tabs {display:flex;gap:3px;flex-wrap:wrap;padding:4px;border:1px solid var(--rule);border-radius:11px;background:#f2efe6}
+.tabs button {
+  border:0;background:transparent;border-radius:7px;padding:9px 15px;
+  font-weight:700;font-size:15px;white-space:nowrap;min-height:42px
+}
+.tabs button[aria-pressed="true"] {background:var(--ink);color:white;box-shadow:0 2px 4px #182b4024}
+.tabs button:not([aria-pressed="true"]):hover {background:#e3e7e2}
+.zoom {display:flex;align-items:center;gap:8px;font-weight:650;font-size:14px;color:var(--muted)}
+.zoom select {padding:8px 32px 8px 11px;border-radius:8px;background:var(--card);border:1px solid #b6c2c6;min-height:42px}
+.zoom button {
+  background:var(--card);border:1px solid #b6c2c6;border-radius:8px;
+  padding:8px 11px;min-height:42px;font-weight:700
+}
+.zoom button:disabled,.zoom select:disabled {opacity:.48;cursor:default}
+.legend {
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  font-size:14px;font-weight:700;margin:5px 0 8px
+}
+.legend span {display:inline-flex;align-items:center;gap:8px}
+.legend .left::before,.legend .right::before {
+  content:"";width:10px;height:10px;border-radius:2px;background:#7c91a1
+}
+.legend .right::before {background:var(--red)}
+.legend .right {color:var(--red)}
+.stage {
+  --split:50%;
+  position:relative;width:100%;min-width:0;overflow:hidden;isolation:isolate;aspect-ratio:@@W@@/@@H@@;max-height:84vh;min-height:240px;
+  border:1px solid #bbc7c8;border-radius:12px;background:#ece8dd;
+  box-shadow:0 7px 22px #24394a13;
+  touch-action:pan-y;user-select:none;
+}
+.stage.zoomed {cursor:grab;touch-action:none}
+.stage.panning {cursor:grabbing}
+.pane {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pane.after {clip-path:inset(0 0 0 var(--split))}
+.stage[data-mode="before"] .after {display:none}
+.stage[data-mode="after"] .after {clip-path:none}
+.sheet {
+  position:absolute;
+  display:block;
+  background:var(--card);
+  pointer-events:none;user-select:none;-webkit-user-drag:none;
+  width:100%;height:auto;left:0;top:0
+}
+.divider {
+  position:absolute;z-index:2;top:0;bottom:0;left:var(--split);width:44px;
+  transform:translateX(-50%);cursor:ew-resize;touch-action:none;
+  display:flex;align-items:center;justify-content:center;outline:none
+}
+.divider::before {
+  content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--red);
+  box-shadow:0 0 0 1px #fff9
+}
+.handle {
+  width:40px;height:40px;border:2px solid var(--card);border-radius:50%;background:var(--red);
+  display:grid;place-items:center;position:relative;color:#fff;box-shadow:0 2px 7px #26394b54
+}
+.divider:focus-visible .handle {outline:3px solid var(--focus);outline-offset:3px}
+.handle svg {width:25px;height:25px}
+.stage:not([data-mode="split"]) .divider {display:none}
+.hint {
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin:10px 0 0;color:var(--muted);font-size:14px
+}
+.hint input {accent-color:var(--red);flex:1;min-width:110px;max-width:320px}
+.hint output {font-variant-numeric:tabular-nums;min-width:36px}
+.stack {display:grid;gap:18px}
+.stack figure {margin:0;padding:12px;border:1px solid var(--rule);border-radius:11px;background:var(--card)}
+.stack figcaption {font-size:16px;font-weight:750;margin:0 0 8px}
+.stack img {display:block;width:100%;height:auto}
+[hidden] {display:none!important}
+.notes {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+  margin-top:28px;border-top:1px solid var(--rule)
+}
+.note {padding:15px 20px 0 0}
+.note+.note {padding-left:20px;border-left:1px solid var(--rule)}
+.note b {display:block;font-size:16px;margin-bottom:4px}
+.note p {margin:0;font-size:14px;color:var(--muted)}
+.foot {margin-top:21px;color:var(--muted);font-size:12px}
+.sr-only {
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0
+}
+@media(max-width:700px) {
+  main {padding-top:18px} h1 {font-size:clamp(25px,7.1vw,39px)}
+  .controls {align-items:flex-start}
+  .tabs {width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs button {padding:8px 5px}
+  .zoom {width:100%;flex-wrap:wrap}
+  .zoom select {flex:1}
+  .legend {font-size:12px}
+  .notes {grid-template-columns:1fr;gap:0;margin-top:19px}
+  .note,.note+.note {padding:10px 0;border-left:0;border-bottom:1px solid var(--rule)}
+  .stage {min-height:235px}
+}
+@media(prefers-reduced-motion:reduce) {* {scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="mast"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> @@BRAND@@ <span class="rule"></span></div>
+  <h1>@@HEAD@@</h1>
+  <p class="intro">@@INTRO@@</p>
+
+  <div class="controls">
+    <nav class="tabs" aria-label="对比方式">
+      <button type="button" data-mode="split" aria-pressed="true">滑动对比</button>
+      <button type="button" data-mode="before" aria-pressed="false">@@LEFT@@</button>
+      <button type="button" data-mode="after" aria-pressed="false">@@RIGHT@@</button>
+      <button type="button" data-mode="stack" aria-pressed="false">上下对照</button>
+    </nav>
+    <div class="zoom">
+      <label for="zoom">查看区域</label>
+      <select id="zoom">
+        <option value="full">整张图</option>
+        <option value="concat">@@CENTER@@</option>
+        <option value="detect">@@END@@</option>
+      </select>
+      <button type="button" id="zoom-out" aria-label="缩小">−</button>
+      <button type="button" id="zoom-in" aria-label="放大">＋</button>
+      <button type="button" id="reset">复位</button>
+    </div>
+  </div>
+  <section id="view">
+    <div class="legend" id="legend">
+      <span class="left">左侧 · @@LEFT@@</span>
+      <span class="right">右侧 · @@RIGHT@@</span>
+    </div>
+    <div class="stage" id="stage" data-mode="split" tabindex="-1" aria-label="图形对照区域">
+      <div class="pane before"><img class="sheet" id="before" alt="@@LEFT@@图" draggable="false" src="data:image/png;base64,@@BEFORE@@"></div>
+      <div class="pane after"><img class="sheet" id="after" alt="@@RIGHT@@图" draggable="false" src="data:image/png;base64,@@AFTER@@"></div>
+      <div class="divider" id="divider" role="slider" tabindex="0" aria-label="左右分割位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <span class="handle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+    <div class="hint" id="hint">
+      <label for="split">分割位置</label>
+      <input type="range" id="split" min="0" max="100" value="50">
+      <output id="split-value" for="split">50%</output>
+      <span id="pan-hint">拖动红色分割线，或用方向键调整。</span>
+    </div>
+  </section>
+  <section class="stack" id="stack" hidden aria-label="上下对照">
+    <figure><figcaption>01 · @@LEFT@@</figcaption><img id="stack-before" alt="@@LEFT@@图"></figure>
+    <figure><figcaption>02 · @@RIGHT@@</figcaption><img id="stack-after" alt="@@RIGHT@@图"></figure>
+  </section>
+
+  <div class="notes">@@NOTES@@</div>
+  <p class="foot">@@FOOT@@</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  const stage = document.getElementById("stage");
+  const divider = document.getElementById("divider");
+  const range = document.getElementById("split");
+  const value = document.getElementById("split-value");
+  const zoom = document.getElementById("zoom");
+  const zoomIn = document.getElementById("zoom-in");
+  const zoomOut = document.getElementById("zoom-out");
+  const reset = document.getElementById("reset");
+  const legend = document.getElementById("legend");
+  const hint = document.getElementById("hint");
+  const panHint = document.getElementById("pan-hint");
+  const view = document.getElementById("view");
+  const stack = document.getElementById("stack");
+  const sheets = Array.from(document.querySelectorAll(".sheet"));
+  const modes = Array.from(document.querySelectorAll(".tabs button"));
+  const presets = {
+    full: {scale:1, x:.5, y:.5},
+    concat: {scale:2.25, x:.52, y:.52},
+    detect: {scale:2.25, x:.855, y:.52}
+  };
+  let mode = "split", split = 50, scale = 1, focusX = .5, focusY = .5;
+  let geom = {left:0, top:0, width:0, height:0}, drag = null;
+  const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+  function setSplit(n) {
+    split = Math.round(clamp(n,0,100));
+    stage.style.setProperty("--split",split+"%");
+    range.value = split;
+    value.textContent = split+"%";
+    divider.setAttribute("aria-valuenow",split);
+  }
+  function bounds(left,top,width,height,w,h) {
+    return {
+      left:width>w ? clamp(left,w-width,0) : (w-width)/2,
+      top:height>h ? clamp(top,h-height,0) : (h-height)/2
+    };
+  }
+  function layout() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    const base = Math.min(w,h*@@W@@/@@H@@);
+    const width = base*scale, height = width*@@H@@/@@W@@;
+    const pos = bounds(w/2-focusX*width,h/2-focusY*height,width,height,w,h);
+    geom = {left:pos.left, top:pos.top, width:width, height:height};
+    sheets.forEach(function (sheet) {
+      sheet.style.left = pos.left+"px";
+      sheet.style.top = pos.top+"px";
+      sheet.style.width = width+"px";
+      sheet.style.height = height+"px";
+    });
+    stage.classList.toggle("zoomed",scale>1);
+    stage.tabIndex = scale>1 ? 0 : -1;
+    zoomIn.disabled = scale>=3.5;
+    zoomOut.disabled = scale<=1;
+    panHint.textContent = scale>1 ? "拖动图面平移，红线仍可单独调整。" : "拖动红色分割线，或用方向键调整。";
+  }
+  function selectPreset(name) {
+    const p = presets[name] || presets.full;
+    scale=p.scale;focusX=p.x;focusY=p.y;zoom.value=name;
+    layout();
+  }
+  function setScale(n) {
+    scale=clamp(n,1,3.5);
+    zoom.value = Array.from(zoom.options).some(o=>o.value==="custom") ? "custom" : "";
+    if (zoom.value!=="custom" && scale!==1) {
+      const option=document.createElement("option");
+      option.value="custom";option.textContent="自定义缩放";zoom.appendChild(option);
+      zoom.value="custom";
+    }
+    if (scale===1) {zoom.value="full";focusX=.5;focusY=.5}
+    layout();
+  }
+  function pan(dx,dy,start) {
+    const w=stage.clientWidth,h=stage.clientHeight;
+    const pos=bounds(start.left+dx,start.top+dy,start.width,start.height,w,h);
+    focusX=(w/2-pos.left)/start.width;
+    focusY=(h/2-pos.top)/start.height;
+    layout();
+  }
+  function setMode(next) {
+    mode=next;
+    modes.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+    const stacked=mode==="stack";
+    view.hidden=stacked;stack.hidden=!stacked;
+    stage.dataset.mode=mode;
+    legend.hidden=mode!=="split";hint.hidden=mode!=="split";
+    zoom.disabled=stacked;
+    if(stacked) {zoomIn.disabled=true;zoomOut.disabled=true;reset.disabled=true}
+    else {reset.disabled=false;requestAnimationFrame(layout)}
+  }
+  function splitAt(x) {
+    const r=stage.getBoundingClientRect();
+    setSplit(100*(x-r.left)/r.width);
+  }
+  function startDrag(e,kind,element) {
+    if(e.button!==0 || drag) return;
+    e.preventDefault();e.stopPropagation();
+    drag={id:e.pointerId,kind:kind,x:e.clientX,y:e.clientY,start:Object.assign({},geom),element:element};
+    element.setPointerCapture(e.pointerId);
+    if(kind==="split") splitAt(e.clientX);
+    else stage.classList.add("panning");
+  }
+  function moveDrag(e) {
+    if(!drag || e.pointerId!==drag.id) return;
+    if(drag.kind==="split") splitAt(e.clientX);
+    else pan(e.clientX-drag.x,e.clientY-drag.y,drag.start);
+  }
+  function endDrag(e) {
+    if(!drag || e.pointerId!==drag.id) return;
+    drag=null;stage.classList.remove("panning");
+  }
+  divider.addEventListener("pointerdown",e=>startDrag(e,"split",divider));
+  stage.addEventListener("pointerdown",function(e) {
+    if(e.target===divider || divider.contains(e.target)) return;
+    if(scale>1) startDrag(e,"pan",stage);
+    else if(mode==="split" && e.pointerType==="mouse") startDrag(e,"split",stage);
+  });
+  [stage,divider].forEach(el=>{
+    el.addEventListener("pointermove",moveDrag);
+    el.addEventListener("pointerup",endDrag);
+    el.addEventListener("pointercancel",endDrag);
+    el.addEventListener("lostpointercapture",endDrag);
+  });
+  divider.addEventListener("keydown",function(e) {
+    const step=e.shiftKey?10:2;
+    if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) {
+      e.preventDefault();e.stopPropagation();
+      setSplit(e.key==="Home"?0:e.key==="End"?100:split+(e.key==="ArrowRight"?step:-step));
+    }
+  });
+  stage.addEventListener("keydown",function(e) {
+    if(e.target!==stage || scale<=1) return;
+    const delta=e.shiftKey?80:25;
+    const dirs={ArrowLeft:[delta,0],ArrowRight:[-delta,0],ArrowUp:[0,delta],ArrowDown:[0,-delta]};
+    if(dirs[e.key]) {e.preventDefault();pan(dirs[e.key][0],dirs[e.key][1],Object.assign({},geom))}
+  });
+  modes.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+  range.addEventListener("input",()=>setSplit(Number(range.value)));
+  zoom.addEventListener("change",()=>{if(zoom.value!=="custom")selectPreset(zoom.value)});
+  zoomIn.addEventListener("click",()=>setScale(scale+.5));
+  zoomOut.addEventListener("click",()=>setScale(scale-.5));
+  reset.addEventListener("click",()=>{setSplit(50);selectPreset("full");setMode("split")});
+  document.getElementById("stack-before").src=document.getElementById("before").src;
+  document.getElementById("stack-after").src=document.getElementById("after").src;
+  if("ResizeObserver" in window) new ResizeObserver(layout).observe(stage);
+  else window.addEventListener("resize",layout);
+  setSplit(50);selectPreset("full");setMode("split");
+})();
+</script>
+</body>
+</html>

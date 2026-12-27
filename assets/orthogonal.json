@@ -1,0 +1,346 @@
+{
+  "title": "全局与局部特征的正交融合",
+  "source": "根据用户提供的视频 00:21–00:40 和 01:03 整理的教学简图。灰色 4 层、蓝色 8 层取自示例。仅示意有效局部向量的投影与归一化，省略原网络的解析、条件门控及训练分支，不代表完整模型或实验结果。",
+  "canvas": [
+    1640,
+    644
+  ],
+  "style": "paper",
+  "legend": {
+    "main": "可训练的编码层和全局表征路径",
+    "accent": "局部表征及其正交残差",
+    "frozen": "不更新参数的编码层"
+  },
+  "main_path": [
+    "patch",
+    "encoder",
+    "features",
+    "global",
+    "project",
+    "combine"
+  ],
+  "nodes": [
+    {
+      "id": "patch",
+      "kind": "grid",
+      "at": [
+        92,
+        250
+      ],
+      "size": [
+        85,
+        166
+      ],
+      "rows": 16,
+      "cols": 8,
+      "role": "muted",
+      "label": "图像分块",
+      "caption": "16 × 8 网格"
+    },
+    {
+      "id": "encoder",
+      "kind": "stack",
+      "at": [
+        398,
+        250
+      ],
+      "size": [
+        350,
+        188
+      ],
+      "layers": 12,
+      "frozen": 4,
+      "ranges": [
+        "冻结 1–4 层",
+        "训练 5–12 层"
+      ],
+      "range_size": 18,
+      "label": "共享编码器",
+      "formula": "X_{12}"
+    },
+    {
+      "id": "features",
+      "kind": "tensor",
+      "at": [
+        715,
+        250
+      ],
+      "size": [
+        114,
+        148
+      ],
+      "label": "特征图"
+    },
+    {
+      "id": "global",
+      "kind": "strip",
+      "at": [
+        974,
+        250
+      ],
+      "size": [
+        27,
+        142
+      ],
+      "cells": 15,
+      "formula": "\\hat{g}",
+      "formula_role": "main"
+    },
+    {
+      "id": "local",
+      "kind": "strip",
+      "at": [
+        974,
+        453
+      ],
+      "size": [
+        27,
+        104
+      ],
+      "cells": 14,
+      "role": "accent",
+      "formula": "r",
+      "formula_role": "accent"
+    },
+    {
+      "id": "project",
+      "kind": "project",
+      "at": [
+        1172,
+        288
+      ],
+      "size": [
+        223,
+        202
+      ]
+    },
+    {
+      "id": "combine",
+      "kind": "combine",
+      "at": [
+        1483,
+        288
+      ],
+      "size": [
+        222,
+        202
+      ],
+      "alpha": 0.3
+    }
+  ],
+  "edges": [
+    {
+      "from": "patch",
+      "to": "encoder"
+    },
+    {
+      "from": "encoder",
+      "to": "features"
+    },
+    {
+      "from": "features",
+      "to": "global",
+      "label": "全局聚合",
+      "size": 20
+    },
+    {
+      "from": "features",
+      "to": "local",
+      "ports": "bl",
+      "via": [
+        [
+          715,
+          453
+        ]
+      ],
+      "label": "局部聚合",
+      "role": "accent",
+      "size": 20
+    },
+    {
+      "from": "global",
+      "to": "project",
+      "ports": "rl",
+      "end_offset": -38
+    },
+    {
+      "from": "local",
+      "to": "project",
+      "ports": "rl",
+      "via": [
+        [
+          1023,
+          453
+        ],
+        [
+          1023,
+          350
+        ]
+      ],
+      "role": "accent",
+      "end_offset": 62
+    },
+    {
+      "from": "project",
+      "to": "combine",
+      "role": "accent",
+      "math": "\\hat{r}_{\\perp}",
+      "size": 24
+    },
+    {
+      "from": "global",
+      "to": "combine",
+      "ports": "tt",
+      "via": [
+        [
+          974,
+          81
+        ],
+        [
+          1578,
+          81
+        ]
+      ],
+      "math": "\\hat{g}",
+      "size": 26,
+      "lw": 2.8,
+      "end_offset": 95
+    }
+  ],
+  "notes": [
+    {
+      "at": [
+        1172,
+        149
+      ],
+      "text": "去掉平行分量",
+      "bold": true,
+      "size": 24
+    },
+    {
+      "at": [
+        1483,
+        149
+      ],
+      "text": "补入正交残差",
+      "bold": true,
+      "size": 24
+    },
+    {
+      "at": [
+        1172,
+        420
+      ],
+      "math": "r_{\\perp}=r-(r^{\\mathsf{T}}\\hat{g})\\hat{g}",
+      "size": 26
+    },
+    {
+      "at": [
+        1172,
+        479
+      ],
+      "math": "\\hat{r}_{\\perp}=r_{\\perp}/\\|r_{\\perp}\\|",
+      "size": 24
+    },
+    {
+      "at": [
+        1483,
+        420
+      ],
+      "math": "b=\\hat{g}+\\alpha\\hat{r}_{\\perp}",
+      "size": 27
+    },
+    {
+      "at": [
+        40,
+        468
+      ],
+      "text": "全局方向",
+      "size": 23,
+      "role": "main",
+      "bold": true,
+      "align": "left"
+    },
+    {
+      "at": [
+        165,
+        468
+      ],
+      "text": "将全局特征归一化，得到投影方向。",
+      "size": 21,
+      "align": "left"
+    },
+    {
+      "at": [
+        40,
+        518
+      ],
+      "text": "局部残差",
+      "size": 23,
+      "role": "accent",
+      "bold": true,
+      "align": "left"
+    },
+    {
+      "at": [
+        165,
+        518
+      ],
+      "text": "从局部特征中减去沿全局方向的投影。",
+      "size": 21,
+      "align": "left"
+    },
+    {
+      "at": [
+        40,
+        602
+      ],
+      "text": "教学示意图，假设局部特征有效且正交残差非零。",
+      "size": 18,
+      "role": "muted",
+      "align": "left"
+    },
+    {
+      "at": [
+        1598,
+        602
+      ],
+      "text": "图中箭头长度仅作示意。",
+      "size": 18,
+      "role": "muted",
+      "align": "right"
+    },
+    {
+      "at": [
+        1483,
+        479
+      ],
+      "math": "f=b/\\|b\\|",
+      "size": 25
+    },
+    {
+      "at": [
+        685,
+        350
+      ],
+      "math": "F",
+      "size": 24
+    }
+  ],
+  "marks": [
+    {
+      "points": [
+        [
+          40,
+          568
+        ],
+        [
+          1598,
+          568
+        ]
+      ],
+      "role": "muted",
+      "lw": 1
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.mypy_cache/
+.pytest_cache/
+.mplconfig/
+preview/
+dist/
+build/
+*.blend1
+.DS_Store
+Thumbs.db

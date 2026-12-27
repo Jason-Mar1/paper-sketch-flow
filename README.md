@@ -8,7 +8,33 @@
 
 从第 22 层的圆圈 C 往回看，左边的输入来自第 10 层，上方来自第 20 层经过第 21 层卷积后的输出。图里把这次卷积写在了箭头旁。放大查看 [原尺寸 PNG](docs/preview.png) 或对照 [模型配置](https://github.com/ultralytics/yolov5/blob/v7.0/models/yolov5s.yaml#L35-L44)。
 
-## 安装到 Codex
+## 在自己的电脑上试画
+
+只想先看效果或在 PPT 里手改，下载 [YOLOv5s 示例包](https://github.com/Jason-Mar1/paper-sketch-flow/releases/latest/download/yolov5s-example.zip) 就可以。解压后打开 `compare.html` 拖动看两种画法，或把 `yolov5s.svg` 插入 PowerPoint。无需安装 Python。
+
+想在本机重新出图，先安装 [Python](https://www.python.org/downloads/) 3.10 以上版本，推荐 3.12。解压 [Skill 安装包](https://github.com/Jason-Mar1/paper-sketch-flow/releases/latest/download/paper-sketch-flow.zip)，进入有 `quickstart.py` 的文件夹。
+
+| 系统 | 第一次运行 |
+| --- | --- |
+| Windows | 双击 `run-demo.cmd`，或在 PowerShell 运行 `py -3 quickstart.py --setup` |
+| macOS / Linux | 在终端运行 `python3 quickstart.py --setup` |
+
+第一次运行会在当前目录创建 `.paper-sketch-env`，联网安装 Python 依赖。以后在同一个目录运行同一命令即可离线绘图。Linux 如果缺少 venv，请先安装发行版的 Python venv 组件。输出保存在 `preview/`，打开 `preview/yolov5s.svg` 或 `preview/compare.html` 查看。
+
+绘图与对照在本机进行，不需要账号、API 密钥、显卡、模型权重或 Blender。示例优先用中文，缺少合适字体时切换到英文。可以加 `--english` 强制使用英文标签。自定义中文图请安装微软雅黑、思源黑体或 Noto Sans CJK SC 等字体。
+
+### 换成自己的图
+
+将 [assets/linear.json](assets/linear.json) 复制为根目录下的 `my-flow.json`。例如把第一个节点的 `label` 从「图像分块」改为「输入图像」，保存后运行以下命令。macOS / Linux 将 `py -3` 换成 `python3`。
+
+```sh
+py -3 quickstart.py --setup --input my-flow.json --out my-output
+```
+
+输出文件名跟着 JSON 文件名走。同名重跑会覆盖旧的导出文件。分支和跳连的写法见[绘图配置说明](references/figure.md)。
+
+## 用 Codex 从论文或配置开始
+
 
 下载上面的安装包，解压至用户的 [Skills 目录](https://developers.openai.com/api/reference/cli)，使文件位于 `~/.agents/skills/paper-sketch-flow/SKILL.md`。也可以用 Git 安装。下面的命令适用于 PowerShell、bash 和 zsh。
 
@@ -18,9 +44,9 @@ cd "$HOME/.agents/skills/paper-sketch-flow"
 python -m pip install -r requirements.txt
 ```
 
-建议使用 Python 3.10–3.12 的独立环境。确保 Codex 调用的 Python 能导入 Matplotlib 和 Pillow。中文图需要微软雅黑、思源黑体、Noto Sans CJK SC 等可用字体。内置示例可以离线渲染，无需下载模型权重或安装 Blender。
+建议用独立 Python 环境安装依赖。若已运行本地示例，可让 Codex 调用目录中 `.paper-sketch-env` 里的 Python。
 
-## 第一次使用
+### 从附件开始
 
 在 Codex 中附上论文方法段、模型配置或原图，输入下面的要求。
 
@@ -30,7 +56,7 @@ Codex 负责理解材料，整理节点、连线和布局。渲染脚本读取�
 
 ## 直接运行示例
 
-在技能根目录执行以下命令。
+如果当前 Python 已安装 `requirements.txt` 中的依赖，可在技能根目录执行以下命令。
 
 ```sh
 python scripts/render.py assets/yolov5s/yolov5s.json --out preview --scale 2 --strict --parts
@@ -66,4 +92,4 @@ python tests/smoke.py
 
 ## English
 
-Paper Sketch Flow is a Codex skill for turning research methods and model configurations into editable diagrams. Install the [release ZIP](https://github.com/Jason-Mar1/paper-sketch-flow/releases/latest/download/paper-sketch-flow.zip) under `~/.agents/skills/`, install the Python dependencies, and invoke `$paper-sketch-flow` with a paper excerpt or a model configuration. You can request English labels. The CLI renders a JSON drawing specification and exports grouped SVG, Draw.io, PDF, PNG and individual SVG parts.
+Paper Sketch Flow is a Codex skill for turning research methods and model configurations into editable diagrams. Install the [release ZIP](https://github.com/Jason-Mar1/paper-sketch-flow/releases/latest/download/paper-sketch-flow.zip) under `~/.agents/skills/`, install the Python dependencies, and invoke `$paper-sketch-flow` with a paper excerpt or a model configuration. For local use without Codex, run `python quickstart.py --setup --english`. The first run downloads Python dependencies. The CLI renders a JSON drawing specification and exports grouped SVG, Draw.io, PDF, PNG and individual SVG parts.

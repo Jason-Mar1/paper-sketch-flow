@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.paper-sketch-env/
 venv/
 .env
 .env.*
